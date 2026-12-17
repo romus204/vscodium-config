@@ -1,0 +1,172 @@
+{
+    // ===== Общее =====
+    "telemetry.telemetryLevel": "off",
+    "claudeCode.newLook": true,
+    "workbench.colorTheme": "Usuzumi",
+    "workbench.browser.showInTitleBar": false,
+    "workbench.startupEditor": "none",
+    "window.restoreWindows": "all",
+    "files.hotExit": "onExitAndWindowClose", // помнит несохранённые файлы после закрытия окна
+    // "*.md" сразу в превью мешает редактировать через vim; превью — Ctrl+Shift+V
+    // "workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
+
+    // ===== Git =====
+    "git.autofetch": true,
+    "git.confirmSync": false,
+
+    // ===== Редактор =====
+    "editor.fontFamily": "JetBrainsMono Nerd Font",
+    "editor.fontSize": 14,
+    "editor.fontLigatures": true,
+    "editor.formatOnSave": true,
+    "editor.lineNumbers": "relative",       // number + relativenumber
+    "editor.cursorSurroundingLines": 8,     // scrolloff = 8
+    "editor.wordWrap": "off",               // wrap = false
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,            // expandtab
+    "editor.rulers": [80, 120],
+    "editor.guides.bracketPairs": "active",
+    "editor.stickyScroll.enabled": true,
+    "editor.linkedEditing": true,           // парные HTML-теги
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.cursorBlinking": "smooth",
+    "editor.smoothScrolling": true,
+    "editor.mouseWheelZoom": true,
+    "editor.renderLineHighlight": "all",
+    "editor.suggest.preview": true,
+    "editor.acceptSuggestionOnEnter": "smart",
+    "editor.snippetSuggestions": "top",
+    "editor.foldingImportsByDefault": true,
+    "editor.copyWithSyntaxHighlighting": false,
+    "editor.stickyTabStops": true,
+
+    // ===== Языки =====
+    "[go]": {
+        "editor.insertSpaces": false,       // gofmt использует табы
+        "editor.codeActionsOnSave": { "source.organizeImports": "explicit" }
+    },
+    "[jsonc]": { "editor.formatOnSave": false }, // не разносить массивы по строкам
+    "[json]": { "editor.formatOnSave": false },
+
+    // ===== Файлы =====
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.exclude": { "**/node_modules": true },
+    "search.exclude": { "**/dist": true, "**/build": true },
+
+    // ===== Вкладки и проводник =====
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.editor.wrapTabs": true,
+    "workbench.editor.labelFormat": "short",
+    "workbench.tree.indent": 16,
+    "workbench.list.smoothScrolling": true,
+    "breadcrumbs.enabled": true,
+    "explorer.confirmDelete": false,
+    "explorer.confirmDragAndDrop": false,
+    "explorer.compactFolders": false,
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "go.mod": "go.sum",
+        "*.go": "${capture}_test.go",
+        "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, .npmrc"
+    },
+
+    // ===== Терминал: Ctrl+W-навигация не уходит в shell =====
+    "terminal.integrated.commandsToSkipShell": [
+        "workbench.action.navigateLeft",
+        "workbench.action.navigateRight",
+        "workbench.action.navigateUp",
+        "workbench.action.navigateDown",
+        "workbench.action.splitEditorRight",
+        "workbench.action.splitEditorDown"
+    ],
+
+    // ===== VIM =====
+    "vim.leader": "<space>",
+    "vim.useSystemClipboard": true,         // clipboard = unnamedplus
+    "vim.useCtrlKeys": true,
+    "vim.handleKeys": { "<C-w>": false },   // Ctrl+W обрабатывает keybindings.json
+    "vim.hlsearch": true,
+    "vim.incsearch": true,
+    "vim.ignorecase": true,
+    "vim.smartcase": true,
+    "vim.highlightedyank.enable": true,
+    "vim.highlightedyank.duration": 200,
+    "vim.showMarksInGutter": true,
+    "vim.foldfix": true,
+    "vim.smartRelativeLine": true,
+    "vim.easymotion": true,
+    "vim.sneak": false,                     // s = easymotion (аналог flash), см. ниже
+    "vim.surround": true,
+    "vim.camelCaseMotion.enable": true,
+    "vim.replaceWithRegister": true,        // gr + движение
+    "vim.targets.enable": true,
+
+    "vim.insertModeKeyBindings": [
+        { "before": ["j", "j"], "after": ["<Esc>"] },
+        { "before": ["k", "k"], "after": ["<Esc>"] }
+    ],
+
+    // рекурсивные, чтобы сработал <leader><leader>
+    "vim.normalModeKeyBindings": [
+        { "before": ["s"], "after": ["<leader>", "<leader>", "2", "s"] }
+    ],
+    "vim.visualModeKeyBindings": [
+        { "before": ["s"], "after": ["<leader>", "<leader>", "2", "s"] }
+    ],
+
+    "vim.normalModeKeyBindingsNonRecursive": [
+        { "before": ["<Esc>"], "commands": [":nohl"] },
+        { "before": ["<C-h>"], "commands": ["editor.toggleFold"] },
+
+        // Сохранение
+        { "before": ["<leader>", "w", "w"], "commands": ["workbench.action.files.save"] },
+        { "before": ["<leader>", "w", "a"], "commands": ["workbench.action.files.saveAll"] },
+
+        // Вкладки (bufferline)
+        { "before": ["<Tab>"], "commands": ["workbench.action.nextEditor"] },
+        { "before": ["<S-Tab>"], "commands": ["workbench.action.previousEditor"] },
+        { "before": ["<leader>", "q", "b"], "commands": ["workbench.action.closeActiveEditor"] },
+        { "before": ["<leader>", "q", "o"], "commands": ["workbench.action.closeOtherEditors"] },
+        { "before": ["<leader>", "q", "w"], "commands": ["workbench.action.closeEditorsAndGroup"] },
+
+        // Neo-tree / Outline
+        { "before": ["<leader>", "e"], "commands": ["workbench.view.explorer"] },
+        { "before": ["<leader>", "E"], "commands": ["workbench.files.action.showActiveFileInExplorer"] },
+        { "before": ["<leader>", "o"], "commands": ["outline.focus"] },
+
+        // LSP
+        { "before": ["<leader>", "l", "a"], "commands": ["editor.action.quickFix"] },
+        { "before": ["<leader>", "l", "s"], "commands": ["editor.action.showHover"] },
+        { "before": ["<leader>", "l", "f"], "commands": ["editor.action.marker.next"] },      // к следующей ошибке
+        { "before": ["<leader>", "l", "c"], "commands": ["editor.action.rename"] },
+        { "before": ["<leader>", "l", "p"], "commands": ["editor.action.formatDocument"] },
+        { "before": ["<leader>", "l", "d"], "commands": ["editor.action.revealDefinition"] },
+        { "before": ["<leader>", "l", "m"], "commands": ["editor.action.peekDefinition"] },
+        { "before": ["<leader>", "l", "r"], "commands": ["editor.action.goToReferences"] },
+        { "before": ["<leader>", "l", "i"], "commands": ["editor.action.goToImplementation"] },
+        { "before": ["<leader>", "l", "e"], "commands": ["workbench.actions.view.problems"] },
+
+        // Telescope
+        { "before": ["<leader>", "f", "f"], "commands": ["workbench.action.quickOpen"] },
+        { "before": ["<leader>", "f", "w"], "commands": ["workbench.action.findInFiles"] },
+        { "before": ["<leader>", "f", "b"], "commands": ["workbench.action.showAllEditors"] },
+
+        // Git
+        { "before": ["<leader>", "g", "n"], "commands": ["workbench.action.editor.nextChange"] },
+        { "before": ["<leader>", "g", "p"], "commands": ["workbench.action.editor.previousChange"] },
+        { "before": ["<leader>", "g", "h"], "commands": ["editor.action.dirtydiff.next"] },
+
+        // Комментарии
+        { "before": ["<leader>", "/"], "commands": ["editor.action.commentLine"] },
+    ],
+
+    "vim.visualModeKeyBindingsNonRecursive": [
+        { "before": [">"], "commands": ["editor.action.indentLines"] },
+        { "before": ["<"], "commands": ["editor.action.outdentLines"] },
+        { "before": ["<leader>", "/"], "commands": ["editor.action.commentLine"] }
+    ],
+    "containers.volumes.label": "VolumeName"
+}

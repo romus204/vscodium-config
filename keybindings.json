@@ -1,0 +1,33 @@
+[
+    // ===== Отладка как в nvim-dap (F5 — continue по умолчанию) =====
+    { "key": "f8", "command": "workbench.action.debug.stepOver", "when": "inDebugMode" },
+    { "key": "f9", "command": "workbench.action.debug.stepInto", "when": "inDebugMode" },
+    { "key": "f7", "command": "workbench.action.debug.stepOut",  "when": "inDebugMode" },
+
+    // ===== Ctrl+W: убрать стандартное закрытие вкладки/окна =====
+    { "key": "ctrl+w", "command": "-workbench.action.closeActiveEditor" },
+    { "key": "ctrl+w", "command": "-workbench.action.closeWindow" },
+
+    // ===== Ctrl+W h/j/k/l/v/s — везде, кроме Insert mode =====
+    { "key": "ctrl+w h", "command": "workbench.action.navigateLeft",     "when": "!editorTextFocus || vim.mode != 'Insert'" },
+    { "key": "ctrl+w j", "command": "workbench.action.navigateDown",     "when": "!editorTextFocus || vim.mode != 'Insert'" },
+    { "key": "ctrl+w k", "command": "workbench.action.navigateUp",       "when": "!editorTextFocus || vim.mode != 'Insert'" },
+    { "key": "ctrl+w l", "command": "workbench.action.navigateRight",    "when": "!editorTextFocus || vim.mode != 'Insert'" },
+    { "key": "ctrl+w v", "command": "workbench.action.splitEditorRight", "when": "!editorTextFocus || vim.mode != 'Insert'" },
+    { "key": "ctrl+w s", "command": "workbench.action.splitEditorDown",  "when": "!editorTextFocus || vim.mode != 'Insert'" },
+
+    // ===== Размер сплитов (<C-M-h/j/k/l>) =====
+    { "key": "ctrl+alt+h", "command": "workbench.action.increaseViewWidth",  "when": "editorTextFocus" },
+    { "key": "ctrl+alt+l", "command": "workbench.action.decreaseViewWidth",  "when": "editorTextFocus" },
+    { "key": "ctrl+alt+j", "command": "workbench.action.decreaseViewHeight", "when": "editorTextFocus" },
+    { "key": "ctrl+alt+k", "command": "workbench.action.increaseViewHeight", "when": "editorTextFocus" },
+
+    // Tab / Shift+Tab — перебор подсказок (как select_next/select_prev в blink)
+    // убрать стандартное принятие подсказки по Tab
+    { "key": "tab", "command": "-acceptSelectedSuggestion" },
+    { "key": "tab",       "command": "selectNextSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+    { "key": "shift+tab", "command": "selectPrevSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+
+    { "key": "shift+backspace", "command": "workbench.action.navigateForward", "when": "editorTextFocus && vim.mode == 'Normal'" },
+    { "key": "backspace", "command": "workbench.action.navigateBack", "when": "editorTextFocus && vim.mode == 'Normal'" },
+]
